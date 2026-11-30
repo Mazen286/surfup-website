@@ -45,7 +45,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: COMPANY_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/images/logo-white.png`,
+      logo: `${SITE_URL}/images/logo.png`,
       email: COMPANY_EMAIL,
       description:
         "Automated surfboard rental stations in Hawaii. Rent a board 24/7 with the SurfUp app.",
