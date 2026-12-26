@@ -40,9 +40,9 @@ const STEPS = [
       "Open the map and locate the nearest station at your beach, resort, or campus.",
   },
   {
-    title: "Scan & Surf",
+    title: "Snag & Surf",
     description:
-      "Scan a board, grab it, and go. Return it to any SurfPod when you're done.",
+      "Tap the board you want, confirm, and go. Put it back in the same slot when you're done.",
   },
 ]
 
@@ -57,15 +57,15 @@ export default function DownloadPage() {
                 Get the SurfUp App
               </h1>
               <p className="mt-6 max-w-xl text-lg text-white/90">
-                Rent surfboards in seconds. Find a SurfPod near you, scan your
+                Rent surfboards in seconds. Find a SurfPod near you, pick your
                 board, and hit the water. Available 24/7, no reservations needed.
               </p>
               <StoreButtons />
             </div>
             <div className="flex justify-center">
               <Image
-                src="/images/app-scan.png"
-                alt="SurfUp app showing 3D map of SurfPod station"
+                src="/images/steps/snag.png"
+                alt="SurfUp app showing the boards at a station"
                 width={400}
                 height={800}
                 sizes="(min-width: 640px) 256px, 224px"

@@ -46,7 +46,7 @@ const VALUE_PROPS = [
 
 const STEPS = [
   { number: "01", title: "We Install", description: "A SurfPod station gets placed at your location. We handle the hardware, setup, and connectivity." },
-  { number: "02", title: "Customers Rent", description: "Visitors download the app, scan a board, and go. The entire rental takes under 30 seconds." },
+  { number: "02", title: "Customers Rent", description: "Visitors download the app, pick a board, and go. The entire rental takes under 30 seconds." },
   { number: "03", title: "You Earn", description: "Every rental generates revenue for your location. We handle payments, support, and maintenance." },
 ]
 

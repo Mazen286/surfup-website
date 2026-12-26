@@ -31,7 +31,7 @@ export function WhyItMatters() {
                 <p className="mt-2 text-lg leading-relaxed text-ocean-700">
                   Self-service surfboard rental stations at beaches, resorts,
                   and campuses in Hawaii. Available 24/7, no
-                  staff required. Customers scan, grab a surfboard, and go.
+                  staff required. Customers pick a surfboard in the app and go.
                 </p>
               </div>
             </div>

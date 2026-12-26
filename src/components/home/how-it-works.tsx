@@ -4,22 +4,22 @@ import { FadeIn } from "@/components/shared/fade-in"
 
 const STEPS = [
   {
-    title: "Scan",
-    description: "Find a SurfPod station in Hawaii. Scan a surfboard to start your rental.",
-    image: "/images/app-scan.png",
-    alt: "SurfUp app showing the QR code scan screen to unlock a surfboard",
+    title: "Snag",
+    description: "Tap a SurfPod station on the map, then the board you want.",
+    image: "/images/steps/snag.png",
+    alt: "SurfUp app showing the boards at a station",
   },
   {
     title: "Surf",
     description: "Grab your surfboard and hit the water. No reservations, no paperwork.",
-    image: "/images/app-surf.png",
+    image: "/images/steps/surf.png",
     alt: "SurfUp app showing an active surfboard rental in progress",
   },
   {
     title: "Shaka",
-    description: "Return your board to any SurfPod when you're done. Available 24/7.",
-    image: "/images/app-shaka.png",
-    alt: "SurfUp app showing a completed rental and rewards screen",
+    description: "Put your board back in the same slot and end your rental in the app.",
+    image: "/images/steps/shaka.png",
+    alt: "SurfUp app showing the receipt after a rental",
   },
 ]
 
