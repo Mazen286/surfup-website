@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: `%s | ${COMPANY_NAME}`,
   },
   description:
-    "Rent a surfboard in seconds with SurfUp. Find a SurfPod station near you in Hawaii, scan the app, and go. Available 24/7.",
+    "Rent a surfboard in seconds with SurfUp. Find a SurfPod station near you in Hawaii, pick a board in the app, and go. Available 24/7.",
   metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
@@ -91,7 +91,7 @@ const jsonLd = {
       provider: { "@id": `${SITE_URL}/#organization` },
       serviceType: "Surfboard Rental",
       description:
-        "Automated self-service surfboard rentals from SurfPod stations. Scan the app, grab a board, and surf. Available 24/7 with no reservations needed.",
+        "Automated self-service surfboard rentals from SurfPod stations. Pick a board in the app and surf. Available 24/7 with no reservations needed.",
       areaServed: ["Hawaii"],
     },
     {
@@ -116,7 +116,7 @@ const jsonLd = {
       operatingSystem: "iOS, Android",
       applicationCategory: "LifestyleApplication",
       description:
-        "Rent surfboards instantly from automated SurfPod stations. Find a station, scan, and go.",
+        "Rent surfboards instantly from automated SurfPod stations. Find a station, pick a board, and go.",
       offers: {
         "@type": "Offer",
         price: "0",

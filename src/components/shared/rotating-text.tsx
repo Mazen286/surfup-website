@@ -6,7 +6,7 @@ const PHRASES = [
   "Now in Hawaii. Available 24/7.",
   "No reservations needed.",
   "30 seconds to surf.",
-  "Scan. Grab. Go.",
+  "Snag. Surf. Shaka.",
 ]
 
 export function RotatingText() {

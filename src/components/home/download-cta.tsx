@@ -7,9 +7,9 @@ import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/constants"
 import { CursorGlow } from "@/components/shared/cursor-glow"
 
 const SCREENSHOTS = [
-  { src: "/images/app-scan.png", alt: "SurfUp app 3D map view", rotate: "-8deg", x: "-110%", delay: 200 },
-  { src: "/images/app-surf.png", alt: "SurfUp active rental screen", rotate: "0deg", x: "0", delay: 0 },
-  { src: "/images/app-shaka.png", alt: "SurfUp rewards and badges", rotate: "8deg", x: "110%", delay: 200 },
+  { src: "/images/steps/snag.png", alt: "SurfUp app showing the boards at a station", rotate: "-8deg", x: "-110%", delay: 200 },
+  { src: "/images/steps/surf.png", alt: "SurfUp active rental screen", rotate: "0deg", x: "0", delay: 0 },
+  { src: "/images/steps/shaka.png", alt: "SurfUp receipt after a rental", rotate: "8deg", x: "110%", delay: 200 },
 ]
 
 export function DownloadCta() {

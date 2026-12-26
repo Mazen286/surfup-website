@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     siteName: COMPANY_NAME,
     title: `${COMPANY_NAME} | Automated Surfboard Rentals in Hawaii`,
     description:
-      "Rent a surfboard in seconds. Find a SurfPod near you, scan the app, and go. Available 24/7.",
+      "Rent a surfboard in seconds. Find a SurfPod near you, pick a board in the app, and go. Available 24/7.",
     url: SITE_URL,
     images: [OG_IMAGE],
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     site: "@surfupapp",
     title: `${COMPANY_NAME} | Automated Surfboard Rentals`,
     description:
-      "Rent a surfboard in seconds. Find a SurfPod near you, scan the app, and go.",
+      "Rent a surfboard in seconds. Find a SurfPod near you, pick a board in the app, and go.",
     images: ["/images/og-default.jpg"],
   },
 }
