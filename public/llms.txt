@@ -1,8 +1,8 @@
 # SurfUp
 
-> Automated surfboard rental stations in Hawaii. Rent a surfboard 24/7 with the SurfUp app.
+> Automated surfboard rental stations in Hawaii. Rent a surfboard with the SurfUp app. Open early till late, every day.
 
-SurfUp operates self-service SurfPod stations at beaches, resorts, and campuses. Customers download the app, scan a board, and surf. No reservations, no staff, available around the clock.
+SurfUp operates self-service SurfPod stations at beaches, resorts, and campuses. Customers download the app, pick a board, and surf. No reservations, no staff, open early till late every day.
 
 ## Links
 

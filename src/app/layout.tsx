@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: `%s | ${COMPANY_NAME}`,
   },
   description:
-    "Rent a surfboard in seconds with SurfUp. Find a SurfPod station near you in Hawaii, pick a board in the app, and go. Available 24/7.",
+    "Rent a surfboard in seconds with SurfUp. Find a SurfPod station near you in Hawaii, pick a board in the app, and go. Open early till late, every day.",
   metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
@@ -48,7 +48,7 @@ const jsonLd = {
       logo: `${SITE_URL}/images/logo.png`,
       email: COMPANY_EMAIL,
       description:
-        "Automated surfboard rental stations in Hawaii. Rent a board 24/7 with the SurfUp app.",
+        "Automated surfboard rental stations in Hawaii. Rent a board with the SurfUp app. Open early till late, every day.",
       foundingDate: "2018",
       areaServed: [
         { "@type": "State", name: "Hawaii" },
@@ -67,7 +67,7 @@ const jsonLd = {
       image: `${SITE_URL}/images/og-default.jpg`,
       email: COMPANY_EMAIL,
       description:
-        "Self-service surfboard rental stations available 24/7 at beaches, resorts, and campuses in Hawaii.",
+        "Self-service surfboard rental stations at beaches, resorts, and campuses in Hawaii. Open early till late, every day.",
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",
@@ -78,8 +78,8 @@ const jsonLd = {
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        opens: "00:00",
-        closes: "23:59",
+        opens: "05:00",
+        closes: "22:00",
       },
       areaServed: ["Hawaii"],
       parentOrganization: { "@id": `${SITE_URL}/#organization` },
@@ -91,7 +91,7 @@ const jsonLd = {
       provider: { "@id": `${SITE_URL}/#organization` },
       serviceType: "Surfboard Rental",
       description:
-        "Automated self-service surfboard rentals from SurfPod stations. Pick a board in the app and surf. Available 24/7 with no reservations needed.",
+        "Automated self-service surfboard rentals from SurfPod stations. Pick a board in the app and surf. Open early till late, every day, with no reservations needed.",
       areaServed: ["Hawaii"],
     },
     {
