@@ -8,7 +8,7 @@ import { COMPANY_NAME, SITE_URL, OG_IMAGE } from "@/lib/constants"
 export const metadata: Metadata = {
   title: "Partner With SurfUp | Surfboard Rental Stations",
   description:
-    "Bring automated surfboard rentals to your hotel, resort, or campus. SurfPod stations require no staff and operate 24/7 with zero overhead.",
+    "Bring automated surfboard rentals to your hotel, resort, or campus. SurfPod stations require no staff and are open early till late, with zero overhead.",
   alternates: { canonical: "/partner" },
   openGraph: {
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     siteName: COMPANY_NAME,
     title: "Partner With SurfUp | Surfboard Rental Stations",
     description:
-      "Bring automated surfboard rentals to your hotel, resort, or campus. SurfPod stations operate 24/7 with no staffing needed.",
+      "Bring automated surfboard rentals to your hotel, resort, or campus. SurfPod stations are open early till late, every day, with no staffing needed.",
     url: `${SITE_URL}/partner`,
     images: [OG_IMAGE],
   },
@@ -38,7 +38,7 @@ const VENUE_TYPES = [
 ]
 
 const VALUE_PROPS = [
-  { icon: Clock, title: "24/7 Availability", description: "Stations operate around the clock. No opening hours, no closing time." },
+  { icon: Clock, title: "Open Early Till Late", description: "Stations rent boards every day, with nobody at a desk." },
   { icon: Users, title: "Minimal Overhead", description: "The app handles rentals, payments, and customer support. Your team steps in only when needed." },
   { icon: DollarSign, title: "New Revenue Stream", description: "Earn from every rental at your location with no upfront cost." },
   { icon: Wrench, title: "We Handle Everything", description: "Installation, maintenance, software updates, and customer support." },

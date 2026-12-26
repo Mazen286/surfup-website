@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 
 const PHRASES = [
-  "Now in Hawaii. Available 24/7.",
+  "Now in Hawaii. Open early till late.",
   "No reservations needed.",
   "30 seconds to surf.",
   "Snag. Surf. Shaka.",

@@ -7,7 +7,7 @@ import { StoreButtons } from "@/components/download/store-buttons"
 export const metadata: Metadata = {
   title: "Download the SurfUp App",
   description:
-    "Get the SurfUp app for iPhone or Android. Rent surfboards from SurfPod stations in Hawaii. Available 24/7.",
+    "Get the SurfUp app for iPhone or Android. Rent surfboards from SurfPod stations in Hawaii. Open early till late, every day.",
   alternates: { canonical: "/download" },
   openGraph: {
     type: "website",
@@ -58,7 +58,8 @@ export default function DownloadPage() {
               </h1>
               <p className="mt-6 max-w-xl text-lg text-white/90">
                 Rent surfboards in seconds. Find a SurfPod near you, pick your
-                board, and hit the water. Available 24/7, no reservations needed.
+                board, and hit the water. Open early till late, every day. No
+                reservations needed.
               </p>
               <StoreButtons />
             </div>
