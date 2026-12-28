@@ -5,7 +5,7 @@ import { CursorGlow } from "@/components/shared/cursor-glow"
 
 const STATS = [
   { value: 1000, suffix: "+", label: "Boards Rented" },
-  { value: 24, suffix: "/7", label: "Availability" },
+  { value: 7, suffix: "", label: "Days a Week" },
   { value: 30, suffix: "s", label: "To Start Surfing" },
 ]
 
