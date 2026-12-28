@@ -40,7 +40,7 @@ export function HowItWorks() {
           {STEPS.map((step, i) => (
             <FadeIn key={step.title} delay={i * 150}>
               <div className="text-center">
-                <div className="mx-auto w-56 overflow-hidden rounded-3xl shadow-lg">
+                <div className="mx-auto w-56 max-w-full overflow-hidden rounded-3xl shadow-lg">
                   <Image
                     src={step.image}
                     alt={step.alt}
