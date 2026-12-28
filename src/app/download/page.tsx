@@ -7,7 +7,7 @@ import { StoreButtons } from "@/components/download/store-buttons"
 export const metadata: Metadata = {
   title: "Download the SurfUp App",
   description:
-    "Get the SurfUp app for iPhone or Android. Rent surfboards from SurfPod stations in Hawaii. Open early till late, every day.",
+    "Get the SurfUp app for iPhone or Android. Rent surfboards from SurfPods in Hawaii. Open early till late, every day.",
   alternates: { canonical: "/download" },
   openGraph: {
     type: "website",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     siteName: COMPANY_NAME,
     title: "Download the SurfUp App",
     description:
-      "Get the SurfUp app for iPhone or Android. Rent surfboards from SurfPod stations in Hawaii.",
+      "Get the SurfUp app for iPhone or Android. Rent surfboards from SurfPods in Hawaii.",
     url: `${SITE_URL}/download`,
     images: [OG_IMAGE],
   },
@@ -37,7 +37,7 @@ const STEPS = [
   {
     title: "Find a SurfPod",
     description:
-      "Open the map and locate the nearest station at your beach, resort, or campus.",
+      "Open the map and locate the nearest SurfPod at your beach, resort, or campus.",
   },
   {
     title: "Snag & Surf",
@@ -80,10 +80,10 @@ export default function DownloadPage() {
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="text-center text-2xl font-bold text-ocean-950 sm:text-3xl">
-            SurfPod Stations Near You
+            SurfPods Near You
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-ocean-700">
-            Tap a station to see live board availability and rental prices -
+            Tap one to see live board availability and rental prices -
             the same view you get in the app.
           </p>
           <div className="mt-12">

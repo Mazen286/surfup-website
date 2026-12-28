@@ -10,11 +10,11 @@ export function StationMap() {
           Find Us
         </p>
         <h2 className="mt-3 text-center text-3xl font-bold text-ocean-950 sm:text-4xl">
-          Find a SurfPod Station Near You
+          Find a SurfPod Near You
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-center text-ocean-700">
-          Surfboard rental stations across Hawaii. Tap a station
-          to see live board availability and prices.
+          Tap a SurfPod on the map to see live board availability and
+          prices.
         </p>
 
         <div className="mt-12">

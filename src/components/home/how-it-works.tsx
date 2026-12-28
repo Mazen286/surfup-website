@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/shared/fade-in"
 const STEPS = [
   {
     title: "Snag",
-    description: "Tap a SurfPod station on the map, then the board you want.",
+    description: "Tap a SurfPod on the map, then the board you want.",
     image: "/images/steps/snag.png",
     alt: "SurfUp app showing the boards at a station",
   },

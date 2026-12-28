@@ -8,7 +8,7 @@ import { COMPANY_NAME, SITE_URL, OG_IMAGE } from "@/lib/constants"
 export const metadata: Metadata = {
   title: "Partner With SurfUp | Surfboard Rental Stations",
   description:
-    "Bring automated surfboard rentals to your hotel, resort, or campus. SurfPod stations require no staff and are open early till late, with zero overhead.",
+    "Bring automated surfboard rentals to your hotel, resort, or campus. SurfPods require no staff and are open early till late, with zero overhead.",
   alternates: { canonical: "/partner" },
   openGraph: {
     type: "website",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     siteName: COMPANY_NAME,
     title: "Partner With SurfUp | Surfboard Rental Stations",
     description:
-      "Bring automated surfboard rentals to your hotel, resort, or campus. SurfPod stations are open early till late, every day, with no staffing needed.",
+      "Bring automated surfboard rentals to your hotel, resort, or campus. SurfPods are open early till late, every day, with no staffing needed.",
     url: `${SITE_URL}/partner`,
     images: [OG_IMAGE],
   },
@@ -45,7 +45,7 @@ const VALUE_PROPS = [
 ]
 
 const STEPS = [
-  { number: "01", title: "We Install", description: "A SurfPod station gets placed at your location. We handle the hardware, setup, and connectivity." },
+  { number: "01", title: "We Install", description: "A SurfPod gets placed at your location. We handle the hardware, setup, and connectivity." },
   { number: "02", title: "Customers Rent", description: "Visitors download the app, pick a board, and go. The entire rental takes under 30 seconds." },
   { number: "03", title: "You Earn", description: "Every rental generates revenue for your location. We handle payments, support, and maintenance." },
 ]
