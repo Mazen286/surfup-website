@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import Script from "next/script"
 import { Geist, Geist_Mono } from "next/font/google"
+import { Analytics } from "@/components/layout/analytics"
 import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/layout/footer"
 import { COMPANY_NAME, SITE_URL, COMPANY_EMAIL, OG_IMAGE, APP_STORE_URL, PLAY_STORE_URL } from "@/lib/constants"
@@ -161,22 +161,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-GYT3N2Z7CW"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('consent', 'default', {
-              analytics_storage: 'granted',
-              ad_storage: 'denied',
-            });
-            gtag('config', 'G-GYT3N2Z7CW');
-          `}
-        </Script>
+        <Analytics />
       </body>
     </html>
   )

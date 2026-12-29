@@ -1,6 +1,12 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      // Somebody accepts a waiver here: no other site may show the page inside its own
+      { source: "/ride", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }] },
+    ]
+  },
   async redirects() {
     return [
       // Marketing QR codes are printed as www.surfupapp.com/q/{code}; this hops
