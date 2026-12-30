@@ -4,11 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { ApiError, wordsOf } from "@/lib/api"
 import { CodeStep } from "@/components/web/code-step"
+import { StoreButtons } from "@/components/download/store-buttons"
 import { Button, Field, Loading, Notice, PageMessage, Section } from "@/components/web/parts"
 import { DOCUMENTS_CODE, openRide, PASS_OVER_CODE, proveRideEmail, sendRideCode } from "@/lib/ride"
 import { AppButton } from "./app-button"
 import { Details } from "./details"
 import { useDraft } from "./draft"
+
+/** Not on the renter's phone, and not for somebody the app sent here */
+const isMine = () => window.location.pathname === "/ride"
 
 const isEmail = (email: string) => /^\S+@\S+\.\S+$/.test(email.trim())
 
@@ -134,6 +138,14 @@ function Steps({ link, renter, onGone }: { link: string; renter: string; onGone:
         <Image src="/images/ride/ready.png" alt="" width={660} height={660} sizes="224px" className="mx-auto size-56" priority />
         <h1 ref={top} tabIndex={-1} className="mt-6 break-words text-3xl font-bold text-ocean-950 outline-none">{`You're ready, ${ready}!`}</h1>
         <p className="mt-2 break-words text-lg text-ocean-700">{`${renter} can unlock your board now.`}</p>
+        {isMine() && (
+          <section className="mt-14">
+            <h2 className="text-xl font-bold text-ocean-950">See your ride in the app</h2>
+            <p className="mt-1 text-balance text-ocean-700">Sign in with the same email.</p>
+            <p className="text-balance text-ocean-700">No password yet? Tap &ldquo;Forgot password&rdquo; there.</p>
+            <StoreButtons isOnlyMine className="mt-4 justify-center gap-3" />
+          </section>
+        )}
       </div>
     )
   }
@@ -174,7 +186,7 @@ function Steps({ link, renter, onGone }: { link: string; renter: string; onGone:
               Send the code
             </Button>
           </form>
-          {window.location.pathname === "/ride" && <AppButton link={link} />}
+          {isMine() && <AppButton link={link} />}
         </Section>
       )}
 

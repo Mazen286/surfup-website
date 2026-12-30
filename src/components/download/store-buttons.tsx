@@ -7,6 +7,12 @@ import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/constants"
 
 type Platform = "ios" | "android"
 
+interface StoreButtonsProps {
+  /** On a phone: the store of that phone, and not the other one */
+  isOnlyMine?: boolean
+  className?: string
+}
+
 const QR_CODE_PATTERN = /^[a-z0-9-]{3,32}$/
 
 function getQrCode(value: string | null): string | null {
@@ -51,16 +57,18 @@ function playStoreUrl(code: string | null) {
   return `${PLAY_STORE_URL}&referrer=${encodeURIComponent(referrer)}`
 }
 
-function Buttons({ code }: { code: string | null }) {
+function Buttons({ code, isOnlyMine, className = "mt-10 gap-5 justify-center lg:justify-start" }: StoreButtonsProps & { code: string | null }) {
   const platform = useVisitorPlatform()
+  const isShown = (store: Platform) => !isOnlyMine || !platform || platform === store
 
   return (
-    <div className="mt-10 flex flex-wrap items-center gap-5 justify-center lg:justify-start">
+    <div className={`flex flex-wrap items-center ${className}`}>
       {/* App Store campaign tokens (pt/ct) need an Apple provider token, so the link stays plain */}
       <a
         href={APP_STORE_URL}
         target="_blank"
         rel="noopener noreferrer"
+        hidden={!isShown("ios")}
         className={`transition-transform hover:scale-105${platform === "android" ? " order-last" : ""}`}
         onClick={code ? () => trackStoreClick(code, "ios") : undefined}
       >
@@ -77,6 +85,7 @@ function Buttons({ code }: { code: string | null }) {
         href={playStoreUrl(code)}
         target="_blank"
         rel="noopener noreferrer"
+        hidden={!isShown("android")}
         className="transition-transform hover:scale-105"
         onClick={code ? () => trackStoreClick(code, "android") : undefined}
       >
@@ -93,15 +102,15 @@ function Buttons({ code }: { code: string | null }) {
   )
 }
 
-function ButtonsWithQr() {
+function ButtonsWithQr(props: StoreButtonsProps) {
   const code = getQrCode(useSearchParams().get("qr"))
-  return <Buttons code={code} />
+  return <Buttons code={code} {...props} />
 }
 
-export function StoreButtons() {
+export function StoreButtons(props: StoreButtonsProps) {
   return (
-    <Suspense fallback={<Buttons code={null} />}>
-      <ButtonsWithQr />
+    <Suspense fallback={<Buttons code={null} {...props} />}>
+      <ButtonsWithQr {...props} />
     </Suspense>
   )
 }
