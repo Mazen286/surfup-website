@@ -6,6 +6,7 @@ import { ApiError, wordsOf } from "@/lib/api"
 import { CodeStep } from "@/components/web/code-step"
 import { Button, Field, Loading, Notice, PageMessage, Section } from "@/components/web/parts"
 import { DOCUMENTS_CODE, openRide, PASS_OVER_CODE, proveRideEmail, sendRideCode } from "@/lib/ride"
+import { AppButton } from "./app-button"
 import { Details } from "./details"
 import { useDraft } from "./draft"
 
@@ -160,6 +161,7 @@ function Steps({ link, renter, onGone }: { link: string; renter: string; onGone:
           >
             <Field
               label="We send you a code"
+              hint="Have a SurfUp account? Use its email."
               type="email"
               value={draft.email}
               onChange={(event) => change({ email: event.target.value })}
@@ -172,6 +174,7 @@ function Steps({ link, renter, onGone }: { link: string; renter: string; onGone:
               Send the code
             </Button>
           </form>
+          <AppButton link={link} />
         </Section>
       )}
 

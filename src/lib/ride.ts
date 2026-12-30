@@ -34,6 +34,9 @@ export interface RideYes {
   waiverVersion?: string
 }
 
+/** The same step in the app, for whoever is signed in there. Only for a press: without the app, the browser shows an error. */
+export const appLinkOf = (link: string) => `surfup://ride?link=${encodeURIComponent(link)}`
+
 /** Whose link it is: a first name, when they gave one */
 export const openRide = (link: string) => ask<{ renter: string | null }>("ride/open", { link })
 

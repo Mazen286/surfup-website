@@ -36,15 +36,26 @@ export function Button({ kind = "main", isBusy, className, children, disabled, .
   )
 }
 
+/** Looks like a button, goes somewhere */
+export function ButtonLink({ kind = "main", className, children, ...rest }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { kind?: keyof typeof KINDS }) {
+  return (
+    <a className={twMerge(BUTTON, KINDS[kind], className)} {...rest}>
+      {children}
+    </a>
+  )
+}
+
 interface FieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: string
+  /** Under the field, until there's an error to show */
+  hint?: string
   error?: string
 }
 
 export const FIELD =
   "w-full rounded-xl border bg-white px-4 py-3 text-base text-ocean-950 placeholder-slate-500 outline-none transition-colors focus:border-surf-500 focus:ring-2 focus:ring-surf-500/25 disabled:bg-slate-50"
 
-export function Field({ label, error, className, ...rest }: FieldProps) {
+export function Field({ label, hint, error, className, ...rest }: FieldProps) {
   const id = useId()
   return (
     <div className={className}>
@@ -55,12 +66,17 @@ export function Field({ label, error, className, ...rest }: FieldProps) {
         id={id}
         className={twMerge(FIELD, error ? "border-red-700" : "border-slate-300")}
         aria-invalid={!!error || undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
+        aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
         {...rest}
       />
       {error && (
         <p id={`${id}-error`} className="mt-1.5 text-sm text-red-700">
           {error}
+        </p>
+      )}
+      {hint && !error && (
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-ocean-700">
+          {hint}
         </p>
       )}
     </div>
