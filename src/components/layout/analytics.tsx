@@ -5,7 +5,7 @@ import Script from "next/script"
 
 /** Visits, for our own numbers. Not on a page that a private link opens: its address is what opens it. */
 export function Analytics() {
-  if (usePathname() === "/ride") return null
+  if (["/ride", "/ride/browser"].includes(usePathname())) return null
   return (
     <>
       <Script src="https://www.googletagmanager.com/gtag/js?id=G-GYT3N2Z7CW" strategy="afterInteractive" />

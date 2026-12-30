@@ -174,7 +174,7 @@ function Steps({ link, renter, onGone }: { link: string; renter: string; onGone:
               Send the code
             </Button>
           </form>
-          <AppButton link={link} />
+          {window.location.pathname === "/ride" && <AppButton link={link} />}
         </Section>
       )}
 
