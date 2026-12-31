@@ -1,6 +1,14 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      // Somebody accepts a waiver here: no other site may show the page inside its own
+      { source: "/ride/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }] },
+      // Says that /ride opens the app on an iPhone that has it. The file has no extension to tell what it is.
+      { source: "/.well-known/apple-app-site-association", headers: [{ key: "Content-Type", value: "application/json" }] },
+    ]
+  },
   async redirects() {
     return [
       // Marketing QR codes are printed as www.surfupapp.com/q/{code}; this hops

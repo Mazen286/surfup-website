@@ -73,6 +73,10 @@ body {
   outline: 2px solid var(--surf-500);
   outline-offset: 2px;
 }
+/* Only the page itself puts the focus here, to have a new heading read out: no box around it */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
 
 @keyframes slow-zoom {
   0% {

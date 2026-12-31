@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.surfupapp.aloha",
+      "sha256_cert_fingerprints": [
+        "BE:AF:6E:31:B5:70:43:1E:16:FE:DC:BB:C9:5F:42:F5:68:74:CC:7F:FF:AC:71:47:A6:0D:97:00:3B:9E:D4:F6"
+      ]
+    }
+  }
+]
