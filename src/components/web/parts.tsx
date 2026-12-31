@@ -1,7 +1,7 @@
 "use client"
 
 import { useId } from "react"
-import { Loader2 } from "lucide-react"
+import { Loader2, type LucideIcon } from "lucide-react"
 import { twMerge } from "tailwind-merge"
 
 export function Section({ title, aside, children }: { title: string; aside?: React.ReactNode; children: React.ReactNode }) {
@@ -14,6 +14,20 @@ export function Section({ title, aside, children }: { title: string; aside?: Rea
       {children}
     </section>
   )
+}
+
+/** One choice out of several: Tab reaches the picked one, the arrow keys move between them. */
+export function Choices({ label, ...rest }: React.ComponentProps<"div"> & { label: string }) {
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const way = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 0
+    if (!way) return
+    const open = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("[role=radio]:not(:disabled)"))
+    const next = open.at((open.indexOf(document.activeElement as HTMLButtonElement) + way) % open.length)
+    event.preventDefault()
+    next?.focus()
+    next?.click()
+  }
+  return <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} {...rest} />
 }
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -109,6 +123,18 @@ export function Tick({ isOn, isMissing, missing, isBusy, onChange, children }: {
         )}
       </div>
     </div>
+  )
+}
+
+export function InfoRow({ icon: Icon, text, detail }: { icon: LucideIcon; text: React.ReactNode; detail?: React.ReactNode }) {
+  return (
+    <li className="flex gap-3">
+      <Icon className="mt-0.5 size-5 shrink-0 text-sky-700" aria-hidden="true" />
+      <div className="min-w-0 break-words">
+        <p className="font-medium text-ocean-950">{text}</p>
+        {detail && <p className="text-sm text-ocean-700">{detail}</p>}
+      </div>
+    </li>
   )
 }
 
