@@ -22,12 +22,14 @@ interface ReadingPageProps {
   readAgain: () => void
   /** Only for what has to be accepted */
   accept?: () => void
+  /** On the button, when it isn't only for them: "I accept for myself and Leo" */
+  acceptLabel?: string
   isDone?: boolean
   onClose: () => void
 }
 
 /** One text over the whole page. A waiver's "I accept" opens up at the end of it, as in the app. */
-export function ReadingPage({ name, text, hasFailed, isDone, accept, readAgain, onClose }: ReadingPageProps) {
+export function ReadingPage({ name, text, hasFailed, isDone, accept, acceptLabel = "I accept", readAgain, onClose }: ReadingPageProps) {
   const id = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const page = useRef<HTMLDivElement>(null)
@@ -86,7 +88,7 @@ export function ReadingPage({ name, text, hasFailed, isDone, accept, readAgain, 
       ) : (
         <>
           <div ref={page} tabIndex={0} role="region" aria-labelledby={`${id}-name`} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-surf-500">
-            {/* It's written in Tower */}
+            {/* Ours is written in Tower. The server cleaned a school's when it was saved. */}
             <div className={WORDS} dangerouslySetInnerHTML={{ __html: text.content }} onClick={openOutside} />
             <div ref={end} className="h-px" />
           </div>
@@ -106,7 +108,7 @@ export function ReadingPage({ name, text, hasFailed, isDone, accept, readAgain, 
                 dialog.current?.close()
               }}
             >
-              {isOpen ? "Done" : "I accept"}
+              {isOpen ? "Done" : acceptLabel}
             </Button>
           </div>
         </>
