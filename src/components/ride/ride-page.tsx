@@ -78,7 +78,7 @@ function Steps({ link, renter, onGone }: { link: string; renter: string; onGone:
   const [isChecked, setIsChecked] = useState(false)
   const [isBusy, setIsBusy] = useState(false)
   const [problem, setProblem] = useState("")
-  const [ready, setReady] = useState<string | null>(null)
+  const [ready, setReady] = useState<{ name: string; email: string } | null>(null)
   const top = useRef<HTMLHeadingElement>(null)
   const email = draft.email.trim()
   const step = draft.proof ? "details" : draft.sentAt ? "code" : "email"
@@ -136,12 +136,15 @@ function Steps({ link, renter, onGone }: { link: string; renter: string; onGone:
     return (
       <div className="mx-auto max-w-md px-5 pb-20 pt-8 text-center">
         <Image src="/images/ride/ready.png" alt="" width={660} height={660} sizes="224px" className="mx-auto size-56" priority />
-        <h1 ref={top} tabIndex={-1} className="mt-6 break-words text-3xl font-bold text-ocean-950 outline-none">{`You're ready, ${ready}!`}</h1>
+        <h1 ref={top} tabIndex={-1} className="mt-6 break-words text-3xl font-bold text-ocean-950 outline-none">{`You're ready, ${ready.name}!`}</h1>
         <p className="mt-2 break-words text-lg text-ocean-700">{`${renter} can unlock your board now.`}</p>
         {isMine() && (
           <section className="mt-14">
             <h2 className="text-xl font-bold text-ocean-950">See your ride in the app</h2>
-            <p className="mt-1 text-balance text-ocean-700">Sign in with the same email.</p>
+            {/* Another address, also through Apple or Google, makes a second account without this ride */}
+            <p className="mt-1 break-words text-ocean-700">
+              Sign in with <span className="font-semibold text-ocean-950">{ready.email}</span>.
+            </p>
             <p className="text-balance text-ocean-700">No password yet? Tap &ldquo;Forgot password&rdquo; there.</p>
             <StoreButtons isOnlyMine className="mt-4 justify-center gap-3" />
           </section>
@@ -199,8 +202,8 @@ function Steps({ link, renter, onGone }: { link: string; renter: string; onGone:
           onChange={change}
           onRefused={onRefused}
           onReady={(firstName) => {
+            setReady({ name: firstName, email })
             forget()
-            setReady(firstName)
           }}
         />
       )}
